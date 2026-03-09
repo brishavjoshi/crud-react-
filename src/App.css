@@ -1,0 +1,14 @@
+/* App.css */
+
+.section-center {
+    margin: 0 auto;
+    margin-top: 8rem;
+    max-width: 30rem;
+    background: #fff;
+    border-radius: 0.25rem;
+    padding: 1rem;
+}
+
+.Toastify__toast {
+    text-transform: capitalize;
+}

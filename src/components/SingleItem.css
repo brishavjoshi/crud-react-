@@ -1,0 +1,135 @@
+/* SingleItem.css */
+
+.single-item {
+    display: grid;
+    grid-template-columns: 26px 1fr auto auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-item);
+    background: var(--color-card);
+    transition: var(--transition);
+    animation: itemSlideIn 0.3s var(--ease-out) both;
+    cursor: default;
+}
+
+.single-item:hover {
+    border-color: rgba(74, 138, 40, 0.35);
+    box-shadow: 0 2px 12px rgba(26, 61, 10, 0.07);
+    transform: translateY(-1px);
+}
+
+/* Being edited — highlighted border */
+.single-item.editing {
+    border-color: #c4862a;
+    background: #fffbf4;
+    box-shadow: 0 2px 12px rgba(196, 134, 42, 0.12);
+}
+
+/* Completed */
+.single-item.completed {
+    background: var(--color-stripe);
+    border-color: #e8e4db;
+}
+
+.single-item.completed .item-name {
+    text-decoration: line-through;
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+@keyframes itemSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── Custom Checkbox ──────────────────────── */
+
+.item-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-primary-light);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.item-checkbox:checked {
+    background: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.item-checkbox:checked::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+.item-checkbox:hover:not(:checked) {
+    border-color: var(--color-primary);
+    background: rgba(74, 138, 40, 0.06);
+}
+
+/* ── Item name ─────────────────────────────── */
+
+.item-name {
+    font-size: 0.97rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: var(--color-text);
+    transition: var(--transition);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Action buttons ────────────────────────── */
+
+.btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.edit-btn {
+    color: var(--color-primary-mid);
+}
+
+.edit-btn:hover {
+    background: rgba(45, 92, 20, 0.1);
+    color: var(--color-primary);
+}
+
+.remove-btn {
+    color: var(--color-danger);
+}
+
+.remove-btn:hover {
+    background: rgba(209, 48, 48, 0.1);
+    color: var(--color-danger-hover);
+}
